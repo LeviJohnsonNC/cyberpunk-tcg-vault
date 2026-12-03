@@ -1,20 +1,20 @@
 {
-  "asOf": "2026-12-02",
-  "windowStart": "2026-11-03",
-  "latestDeckAt": "2026-12-02T08:50:25.287Z",
-  "deckCount": 864,
+  "asOf": "2026-12-03",
+  "windowStart": "2026-11-04",
+  "latestDeckAt": "2026-12-03T10:07:33.929Z",
+  "deckCount": 856,
   "legends": [
     {
       "slug": "river-ward-detective-on-the-hunt",
-      "count": 293
+      "count": 291
     },
     {
       "slug": "adam-smasher-ender-of-legends",
-      "count": 218
+      "count": 216
     },
     {
       "slug": "v-streetkid",
-      "count": 184
+      "count": 187
     },
     {
       "slug": "hanako-arasaka-daughter-of-the-emperor",
@@ -22,75 +22,75 @@
     },
     {
       "slug": "alt-cunningham-soulkiller-architect",
-      "count": 170
+      "count": 166
     },
     {
       "slug": "muamar-reyes-el-capita-n",
-      "count": 122
+      "count": 123
     },
     {
       "slug": "jackie-welles-pour-one-out-for-me",
-      "count": 121
+      "count": 120
     },
     {
       "slug": "rogue-amendiares-preem-solo",
-      "count": 121
+      "count": 120
     },
     {
       "slug": "v-corporate-exile",
-      "count": 107
+      "count": 105
     },
     {
       "slug": "viktor-vektor-sit-down-and-relax",
-      "count": 106
+      "count": 105
     },
     {
       "slug": "padre-man-of-the-cross",
-      "count": 95
-    },
-    {
-      "slug": "dexter-deshawn-off-the-grid",
       "count": 94
     },
     {
+      "slug": "dexter-deshawn-off-the-grid",
+      "count": 93
+    },
+    {
       "slug": "panam-palmer-nomad-cavalry",
-      "count": 91
-    },
-    {
-      "slug": "royce-psycho-on-the-edge",
-      "count": 85
-    },
-    {
-      "slug": "judy-a-lvarez-braindance-maestro",
-      "count": 82
+      "count": 90
     },
     {
       "slug": "jackie-welles-mama-s-favorite",
+      "count": 82
+    },
+    {
+      "slug": "royce-psycho-on-the-edge",
+      "count": 81
+    },
+    {
+      "slug": "judy-a-lvarez-braindance-maestro",
       "count": 80
     },
     {
-      "slug": "dum-dum-maelstrom-triggerman",
-      "count": 73
+      "slug": "saburo-arasaka-stubborn-patriarch",
+      "count": 72
     },
     {
-      "slug": "saburo-arasaka-stubborn-patriarch",
+      "slug": "dum-dum-maelstrom-triggerman",
       "count": 70
     },
     {
       "slug": "johnny-silverhand-rocking-renegade",
-      "count": 68
-    },
-    {
-      "slug": "goro-takemura-vengeful-bodyguard",
-      "count": 47
+      "count": 65
     },
     {
       "slug": "kerry-eurodyne-axe-attitude-audience",
       "count": 46
     },
     {
+      "slug": "goro-takemura-vengeful-bodyguard",
+      "count": 44
+    },
+    {
       "slug": "goro-takemura-hands-unclean",
-      "count": 35
+      "count": 36
     },
     {
       "slug": "evelyn-parker-beautiful-enigma",
@@ -98,11 +98,11 @@
     },
     {
       "slug": "wakako-okada-peace-and-harmony",
-      "count": 32
+      "count": 31
     },
     {
       "slug": "yorinobu-arasaka-embracing-destruction",
-      "count": 24
+      "count": 23
     },
     {
       "slug": "sasha-yakovleva-won-t-let-you-down",
@@ -119,7 +119,7 @@
         "Red",
         "Yellow"
       ],
-      "count": 201
+      "count": 197
     },
     {
       "colours": [
@@ -133,28 +133,28 @@
         "Blue",
         "Green"
       ],
-      "count": 140
+      "count": 138
     },
     {
       "colours": [
         "Blue",
         "Yellow"
       ],
-      "count": 80
+      "count": 79
     },
     {
       "colours": [
         "Blue",
         "Red"
       ],
-      "count": 72
+      "count": 70
     },
     {
       "colours": [
         "Green",
         "Yellow"
       ],
-      "count": 62
+      "count": 61
     },
     {
       "colours": [
@@ -166,7 +166,7 @@
       "colours": [
         "Blue"
       ],
-      "count": 25
+      "count": 24
     },
     {
       "colours": [
@@ -174,7 +174,7 @@
         "Red",
         "Yellow"
       ],
-      "count": 19
+      "count": 21
     },
     {
       "colours": [
@@ -198,7 +198,7 @@
         "Green",
         "Yellow"
       ],
-      "count": 5
+      "count": 6
     },
     {
       "colours": [
@@ -216,37 +216,39 @@
   "crews": {
     "alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/jackie-welles-pour-one-out-for-me": 64,
     "adam-smasher-ender-of-legends/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 33,
-    "adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 23,
-    "adam-smasher-ender-of-legends/padre-man-of-the-cross/v-streetkid": 23,
-    "adam-smasher-ender-of-legends/saburo-arasaka-stubborn-patriarch/v-streetkid": 23,
-    "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/v-corporate-exile": 22,
-    "alt-cunningham-soulkiller-architect/judy-a-lvarez-braindance-maestro/v-streetkid": 21,
-    "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 21,
+    "adam-smasher-ender-of-legends/saburo-arasaka-stubborn-patriarch/v-streetkid": 26,
+    "adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 24,
+    "adam-smasher-ender-of-legends/padre-man-of-the-cross/v-streetkid": 22,
+    "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/v-corporate-exile": 21,
+    "alt-cunningham-soulkiller-architect/judy-a-lvarez-braindance-maestro/v-streetkid": 20,
+    "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 19,
+    "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 15,
     "river-ward-detective-on-the-hunt/royce-psycho-on-the-edge/viktor-vektor-sit-down-and-relax": 15,
-    "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 14,
-    "alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/judy-a-lvarez-braindance-maestro": 13,
-    "jackie-welles-mama-s-favorite/padre-man-of-the-cross/v-streetkid": 13,
-    "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 8,
+    "jackie-welles-mama-s-favorite/padre-man-of-the-cross/v-streetkid": 14,
+    "alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/judy-a-lvarez-braindance-maestro": 12,
     "jackie-welles-pour-one-out-for-me/v-corporate-exile/viktor-vektor-sit-down-and-relax": 8,
     "adam-smasher-ender-of-legends/dum-dum-maelstrom-triggerman/v-streetkid": 7,
     "dexter-deshawn-off-the-grid/muamar-reyes-el-capita-n/v-streetkid": 7,
+    "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 7,
     "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/royce-psycho-on-the-edge": 7,
-    "adam-smasher-ender-of-legends/saburo-arasaka-stubborn-patriarch/yorinobu-arasaka-embracing-destruction": 6,
-    "alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me/judy-a-lvarez-braindance-maestro": 6,
     "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 6,
     "jackie-welles-pour-one-out-for-me/judy-a-lvarez-braindance-maestro/v-streetkid": 6,
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/rogue-amendiares-preem-solo": 6,
     "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/v-corporate-exile": 6,
-    "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 6,
+    "river-ward-detective-on-the-hunt/v-corporate-exile/viktor-vektor-sit-down-and-relax": 6,
     "adam-smasher-ender-of-legends/dexter-deshawn-off-the-grid/saburo-arasaka-stubborn-patriarch": 5,
     "adam-smasher-ender-of-legends/goro-takemura-hands-unclean/saburo-arasaka-stubborn-patriarch": 5,
+    "adam-smasher-ender-of-legends/saburo-arasaka-stubborn-patriarch/yorinobu-arasaka-embracing-destruction": 5,
+    "alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me/judy-a-lvarez-braindance-maestro": 5,
     "alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me/wakako-okada-peace-and-harmony": 5,
     "dexter-deshawn-off-the-grid/jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry": 5,
     "goro-takemura-hands-unclean/saburo-arasaka-stubborn-patriarch/yorinobu-arasaka-embracing-destruction": 5,
     "hanako-arasaka-daughter-of-the-emperor/jackie-welles-pour-one-out-for-me/judy-a-lvarez-braindance-maestro": 5,
+    "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 5,
     "johnny-silverhand-rocking-renegade/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 5,
     "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 5,
-    "river-ward-detective-on-the-hunt/v-corporate-exile/viktor-vektor-sit-down-and-relax": 5,
+    "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 5,
+    "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 5,
     "adam-smasher-ender-of-legends/alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me": 4,
     "adam-smasher-ender-of-legends/goro-takemura-vengeful-bodyguard/hanako-arasaka-daughter-of-the-emperor": 4,
     "adam-smasher-ender-of-legends/hanako-arasaka-daughter-of-the-emperor/saburo-arasaka-stubborn-patriarch": 4,
@@ -261,13 +263,9 @@
     "hanako-arasaka-daughter-of-the-emperor/jackie-welles-mama-s-favorite/v-corporate-exile": 4,
     "hanako-arasaka-daughter-of-the-emperor/padre-man-of-the-cross/v-streetkid": 4,
     "hanako-arasaka-daughter-of-the-emperor/saburo-arasaka-stubborn-patriarch/yorinobu-arasaka-embracing-destruction": 4,
-    "jackie-welles-mama-s-favorite/padre-man-of-the-cross/v-corporate-exile": 4,
-    "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 4,
-    "muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 4,
     "adam-smasher-ender-of-legends/dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt": 3,
     "adam-smasher-ender-of-legends/evelyn-parker-beautiful-enigma/royce-psycho-on-the-edge": 3,
     "adam-smasher-ender-of-legends/goro-takemura-vengeful-bodyguard/v-streetkid": 3,
-    "adam-smasher-ender-of-legends/jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry": 3,
     "adam-smasher-ender-of-legends/judy-a-lvarez-braindance-maestro/v-streetkid": 3,
     "adam-smasher-ender-of-legends/kerry-eurodyne-axe-attitude-audience/river-ward-detective-on-the-hunt": 3,
     "alt-cunningham-soulkiller-architect/evelyn-parker-beautiful-enigma/judy-a-lvarez-braindance-maestro": 3,
@@ -281,6 +279,7 @@
     "dum-dum-maelstrom-triggerman/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 3,
     "goro-takemura-hands-unclean/panam-palmer-nomad-cavalry/v-streetkid": 3,
     "hanako-arasaka-daughter-of-the-emperor/panam-palmer-nomad-cavalry/v-corporate-exile": 3,
+    "jackie-welles-mama-s-favorite/padre-man-of-the-cross/v-corporate-exile": 3,
     "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/v-streetkid": 3,
     "johnny-silverhand-rocking-renegade/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 3,
     "kerry-eurodyne-axe-attitude-audience/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 3,
@@ -293,6 +292,7 @@
     "adam-smasher-ender-of-legends/goro-takemura-vengeful-bodyguard/saburo-arasaka-stubborn-patriarch": 2,
     "adam-smasher-ender-of-legends/hanako-arasaka-daughter-of-the-emperor/panam-palmer-nomad-cavalry": 2,
     "adam-smasher-ender-of-legends/hanako-arasaka-daughter-of-the-emperor/v-streetkid": 2,
+    "adam-smasher-ender-of-legends/jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry": 2,
     "adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/v-streetkid": 2,
     "adam-smasher-ender-of-legends/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 2,
     "adam-smasher-ender-of-legends/river-ward-detective-on-the-hunt/v-streetkid": 2,
@@ -308,7 +308,6 @@
     "dexter-deshawn-off-the-grid/hanako-arasaka-daughter-of-the-emperor/jackie-welles-mama-s-favorite": 2,
     "dexter-deshawn-off-the-grid/hanako-arasaka-daughter-of-the-emperor/v-streetkid": 2,
     "dexter-deshawn-off-the-grid/jackie-welles-mama-s-favorite/padre-man-of-the-cross": 2,
-    "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/rogue-amendiares-preem-solo": 2,
     "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/v-corporate-exile": 2,
     "dexter-deshawn-off-the-grid/muamar-reyes-el-capita-n/padre-man-of-the-cross": 2,
     "dexter-deshawn-off-the-grid/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 2,
@@ -318,24 +317,23 @@
     "evelyn-parker-beautiful-enigma/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 2,
     "goro-takemura-hands-unclean/hanako-arasaka-daughter-of-the-emperor/v-corporate-exile": 2,
     "goro-takemura-hands-unclean/muamar-reyes-el-capita-n/padre-man-of-the-cross": 2,
+    "goro-takemura-hands-unclean/panam-palmer-nomad-cavalry/royce-psycho-on-the-edge": 2,
     "goro-takemura-vengeful-bodyguard/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 2,
     "goro-takemura-vengeful-bodyguard/saburo-arasaka-stubborn-patriarch/yorinobu-arasaka-embracing-destruction": 2,
     "hanako-arasaka-daughter-of-the-emperor/panam-palmer-nomad-cavalry/rogue-amendiares-preem-solo": 2,
     "hanako-arasaka-daughter-of-the-emperor/panam-palmer-nomad-cavalry/sasha-yakovleva-won-t-let-you-down": 2,
     "jackie-welles-mama-s-favorite/johnny-silverhand-rocking-renegade/padre-man-of-the-cross": 2,
     "jackie-welles-mama-s-favorite/padre-man-of-the-cross/sasha-yakovleva-won-t-let-you-down": 2,
-    "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/sasha-yakovleva-won-t-let-you-down": 2,
     "jackie-welles-mama-s-favorite/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 2,
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/river-ward-detective-on-the-hunt": 2,
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/v-streetkid": 2,
     "johnny-silverhand-rocking-renegade/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 2,
     "johnny-silverhand-rocking-renegade/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 2,
+    "padre-man-of-the-cross/panam-palmer-nomad-cavalry/sasha-yakovleva-won-t-let-you-down": 2,
     "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/sasha-yakovleva-won-t-let-you-down": 2,
     "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/v-streetkid": 2,
-    "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/viktor-vektor-sit-down-and-relax": 2,
     "river-ward-detective-on-the-hunt/v-streetkid/viktor-vektor-sit-down-and-relax": 2,
     "adam-smasher-ender-of-legends/alt-cunningham-soulkiller-architect/v-streetkid": 1,
-    "adam-smasher-ender-of-legends/alt-cunningham-soulkiller-architect/wakako-okada-peace-and-harmony": 1,
     "adam-smasher-ender-of-legends/dexter-deshawn-off-the-grid/hanako-arasaka-daughter-of-the-emperor": 1,
     "adam-smasher-ender-of-legends/dexter-deshawn-off-the-grid/jackie-welles-mama-s-favorite": 1,
     "adam-smasher-ender-of-legends/dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade": 1,
@@ -358,12 +356,10 @@
     "adam-smasher-ender-of-legends/jackie-welles-pour-one-out-for-me/judy-a-lvarez-braindance-maestro": 1,
     "adam-smasher-ender-of-legends/jackie-welles-pour-one-out-for-me/sasha-yakovleva-won-t-let-you-down": 1,
     "adam-smasher-ender-of-legends/johnny-silverhand-rocking-renegade/padre-man-of-the-cross": 1,
-    "adam-smasher-ender-of-legends/johnny-silverhand-rocking-renegade/panam-palmer-nomad-cavalry": 1,
     "adam-smasher-ender-of-legends/johnny-silverhand-rocking-renegade/rogue-amendiares-preem-solo": 1,
     "adam-smasher-ender-of-legends/johnny-silverhand-rocking-renegade/saburo-arasaka-stubborn-patriarch": 1,
     "adam-smasher-ender-of-legends/kerry-eurodyne-axe-attitude-audience/viktor-vektor-sit-down-and-relax": 1,
     "adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/rogue-amendiares-preem-solo": 1,
-    "adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/royce-psycho-on-the-edge": 1,
     "adam-smasher-ender-of-legends/padre-man-of-the-cross/saburo-arasaka-stubborn-patriarch": 1,
     "adam-smasher-ender-of-legends/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 1,
     "adam-smasher-ender-of-legends/rogue-amendiares-preem-solo/yorinobu-arasaka-embracing-destruction": 1,
@@ -374,6 +370,7 @@
     "alt-cunningham-soulkiller-architect/goro-takemura-vengeful-bodyguard/jackie-welles-mama-s-favorite": 1,
     "alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/muamar-reyes-el-capita-n": 1,
     "alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/v-streetkid": 1,
+    "alt-cunningham-soulkiller-architect/jackie-welles-mama-s-favorite/padre-man-of-the-cross": 1,
     "alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me/muamar-reyes-el-capita-n": 1,
     "alt-cunningham-soulkiller-architect/jackie-welles-pour-one-out-for-me/royce-psycho-on-the-edge": 1,
     "alt-cunningham-soulkiller-architect/judy-a-lvarez-braindance-maestro/kerry-eurodyne-axe-attitude-audience": 1,
@@ -383,7 +380,6 @@
     "alt-cunningham-soulkiller-architect/kerry-eurodyne-axe-attitude-audience/river-ward-detective-on-the-hunt": 1,
     "alt-cunningham-soulkiller-architect/kerry-eurodyne-axe-attitude-audience/rogue-amendiares-preem-solo": 1,
     "alt-cunningham-soulkiller-architect/kerry-eurodyne-axe-attitude-audience/v-corporate-exile": 1,
-    "alt-cunningham-soulkiller-architect/padre-man-of-the-cross/panam-palmer-nomad-cavalry": 1,
     "alt-cunningham-soulkiller-architect/padre-man-of-the-cross/sasha-yakovleva-won-t-let-you-down": 1,
     "alt-cunningham-soulkiller-architect/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 1,
     "alt-cunningham-soulkiller-architect/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 1,
@@ -405,6 +401,7 @@
     "dexter-deshawn-off-the-grid/jackie-welles-mama-s-favorite/v-streetkid": 1,
     "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/panam-palmer-nomad-cavalry": 1,
     "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/river-ward-detective-on-the-hunt": 1,
+    "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/rogue-amendiares-preem-solo": 1,
     "dexter-deshawn-off-the-grid/johnny-silverhand-rocking-renegade/royce-psycho-on-the-edge": 1,
     "dexter-deshawn-off-the-grid/kerry-eurodyne-axe-attitude-audience/viktor-vektor-sit-down-and-relax": 1,
     "dexter-deshawn-off-the-grid/lucyna-kushinada-fresh-beginnings/muamar-reyes-el-capita-n": 1,
@@ -418,6 +415,7 @@
     "dum-dum-maelstrom-triggerman/goro-takemura-hands-unclean/saburo-arasaka-stubborn-patriarch": 1,
     "dum-dum-maelstrom-triggerman/goro-takemura-vengeful-bodyguard/panam-palmer-nomad-cavalry": 1,
     "dum-dum-maelstrom-triggerman/goro-takemura-vengeful-bodyguard/river-ward-detective-on-the-hunt": 1,
+    "dum-dum-maelstrom-triggerman/jackie-welles-mama-s-favorite/rogue-amendiares-preem-solo": 1,
     "dum-dum-maelstrom-triggerman/jackie-welles-mama-s-favorite/royce-psycho-on-the-edge": 1,
     "dum-dum-maelstrom-triggerman/jackie-welles-mama-s-favorite/viktor-vektor-sit-down-and-relax": 1,
     "dum-dum-maelstrom-triggerman/jackie-welles-pour-one-out-for-me/rogue-amendiares-preem-solo": 1,
@@ -425,7 +423,6 @@
     "dum-dum-maelstrom-triggerman/johnny-silverhand-rocking-renegade/river-ward-detective-on-the-hunt": 1,
     "dum-dum-maelstrom-triggerman/kerry-eurodyne-axe-attitude-audience/rogue-amendiares-preem-solo": 1,
     "dum-dum-maelstrom-triggerman/panam-palmer-nomad-cavalry/rogue-amendiares-preem-solo": 1,
-    "dum-dum-maelstrom-triggerman/river-ward-detective-on-the-hunt/v-corporate-exile": 1,
     "dum-dum-maelstrom-triggerman/rogue-amendiares-preem-solo/royce-psycho-on-the-edge": 1,
     "dum-dum-maelstrom-triggerman/rogue-amendiares-preem-solo/sasha-yakovleva-won-t-let-you-down": 1,
     "dum-dum-maelstrom-triggerman/rogue-amendiares-preem-solo/v-corporate-exile": 1,
@@ -457,7 +454,6 @@
     "goro-takemura-hands-unclean/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 1,
     "goro-takemura-hands-unclean/padre-man-of-the-cross/viktor-vektor-sit-down-and-relax": 1,
     "goro-takemura-hands-unclean/panam-palmer-nomad-cavalry/rogue-amendiares-preem-solo": 1,
-    "goro-takemura-hands-unclean/panam-palmer-nomad-cavalry/royce-psycho-on-the-edge": 1,
     "goro-takemura-hands-unclean/panam-palmer-nomad-cavalry/yorinobu-arasaka-embracing-destruction": 1,
     "goro-takemura-hands-unclean/river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo": 1,
     "goro-takemura-hands-unclean/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 1,
@@ -468,10 +464,7 @@
     "goro-takemura-vengeful-bodyguard/jackie-welles-mama-s-favorite/sasha-yakovleva-won-t-let-you-down": 1,
     "goro-takemura-vengeful-bodyguard/jackie-welles-mama-s-favorite/wakako-okada-peace-and-harmony": 1,
     "goro-takemura-vengeful-bodyguard/johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience": 1,
-    "goro-takemura-vengeful-bodyguard/johnny-silverhand-rocking-renegade/royce-psycho-on-the-edge": 1,
-    "goro-takemura-vengeful-bodyguard/muamar-reyes-el-capita-n/padre-man-of-the-cross": 1,
     "goro-takemura-vengeful-bodyguard/muamar-reyes-el-capita-n/panam-palmer-nomad-cavalry": 1,
-    "goro-takemura-vengeful-bodyguard/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 1,
     "goro-takemura-vengeful-bodyguard/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 1,
     "goro-takemura-vengeful-bodyguard/panam-palmer-nomad-cavalry/royce-psycho-on-the-edge": 1,
     "goro-takemura-vengeful-bodyguard/panam-palmer-nomad-cavalry/v-corporate-exile": 1,
@@ -483,6 +476,7 @@
     "hanako-arasaka-daughter-of-the-emperor/jackie-welles-mama-s-favorite/viktor-vektor-sit-down-and-relax": 1,
     "hanako-arasaka-daughter-of-the-emperor/jackie-welles-pour-one-out-for-me/v-corporate-exile": 1,
     "hanako-arasaka-daughter-of-the-emperor/johnny-silverhand-rocking-renegade/v-streetkid": 1,
+    "hanako-arasaka-daughter-of-the-emperor/judy-a-lvarez-braindance-maestro/muamar-reyes-el-capita-n": 1,
     "hanako-arasaka-daughter-of-the-emperor/judy-a-lvarez-braindance-maestro/v-corporate-exile": 1,
     "hanako-arasaka-daughter-of-the-emperor/kerry-eurodyne-axe-attitude-audience/padre-man-of-the-cross": 1,
     "hanako-arasaka-daughter-of-the-emperor/kerry-eurodyne-axe-attitude-audience/river-ward-detective-on-the-hunt": 1,
@@ -498,11 +492,13 @@
     "hanako-arasaka-daughter-of-the-emperor/river-ward-detective-on-the-hunt/v-streetkid": 1,
     "hanako-arasaka-daughter-of-the-emperor/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax": 1,
     "hanako-arasaka-daughter-of-the-emperor/royce-psycho-on-the-edge/v-streetkid": 1,
+    "jackie-welles-mama-s-favorite/johnny-silverhand-rocking-renegade/muamar-reyes-el-capita-n": 1,
     "jackie-welles-mama-s-favorite/johnny-silverhand-rocking-renegade/panam-palmer-nomad-cavalry": 1,
     "jackie-welles-mama-s-favorite/muamar-reyes-el-capita-n/padre-man-of-the-cross": 1,
     "jackie-welles-mama-s-favorite/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt": 1,
     "jackie-welles-mama-s-favorite/muamar-reyes-el-capita-n/viktor-vektor-sit-down-and-relax": 1,
     "jackie-welles-mama-s-favorite/padre-man-of-the-cross/royce-psycho-on-the-edge": 1,
+    "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/sasha-yakovleva-won-t-let-you-down": 1,
     "jackie-welles-mama-s-favorite/panam-palmer-nomad-cavalry/viktor-vektor-sit-down-and-relax": 1,
     "jackie-welles-mama-s-favorite/river-ward-detective-on-the-hunt/v-streetkid": 1,
     "jackie-welles-mama-s-favorite/rogue-amendiares-preem-solo/v-streetkid": 1,
@@ -518,7 +514,6 @@
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/muamar-reyes-el-capita-n": 1,
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/sasha-yakovleva-won-t-let-you-down": 1,
     "johnny-silverhand-rocking-renegade/kerry-eurodyne-axe-attitude-audience/v-corporate-exile": 1,
-    "johnny-silverhand-rocking-renegade/muamar-reyes-el-capita-n/royce-psycho-on-the-edge": 1,
     "johnny-silverhand-rocking-renegade/muamar-reyes-el-capita-n/v-streetkid": 1,
     "johnny-silverhand-rocking-renegade/muamar-reyes-el-capita-n/wakako-okada-peace-and-harmony": 1,
     "johnny-silverhand-rocking-renegade/padre-man-of-the-cross/panam-palmer-nomad-cavalry": 1,
@@ -548,11 +543,12 @@
     "muamar-reyes-el-capita-n/v-corporate-exile/wakako-okada-peace-and-harmony": 1,
     "padre-man-of-the-cross/panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt": 1,
     "padre-man-of-the-cross/panam-palmer-nomad-cavalry/royce-psycho-on-the-edge": 1,
-    "padre-man-of-the-cross/panam-palmer-nomad-cavalry/sasha-yakovleva-won-t-let-you-down": 1,
     "padre-man-of-the-cross/panam-palmer-nomad-cavalry/v-streetkid": 1,
     "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/royce-psycho-on-the-edge": 1,
     "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/saburo-arasaka-stubborn-patriarch": 1,
     "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/v-corporate-exile": 1,
+    "panam-palmer-nomad-cavalry/river-ward-detective-on-the-hunt/v-streetkid": 1,
+    "river-ward-detective-on-the-hunt/rogue-amendiares-preem-solo/viktor-vektor-sit-down-and-relax": 1,
     "river-ward-detective-on-the-hunt/royce-psycho-on-the-edge/v-streetkid": 1,
     "rogue-amendiares-preem-solo/v-corporate-exile/wakako-okada-peace-and-harmony": 1,
     "rogue-amendiares-preem-solo/viktor-vektor-sit-down-and-relax/yorinobu-arasaka-embracing-destruction": 1
