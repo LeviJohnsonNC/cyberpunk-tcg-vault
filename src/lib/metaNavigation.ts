@@ -5,7 +5,7 @@ export const metaViews = [
 ] as const;
 
 type MetaView = (typeof metaViews)[number]['id'] | 'rules';
-type MetaFilters = { week?: string; crew?: string; guide?: string; q?: string; colours?: string };
+type MetaFilters = { week?: string; crew?: string; guide?: string; section?: 'decklist'; q?: string; colours?: string };
 
 export function readMetaView(params: URLSearchParams): MetaView {
   const view = params.get('view');

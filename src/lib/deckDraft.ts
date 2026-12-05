@@ -106,7 +106,7 @@ export function formatDeckText(deck: Deck) {
   return lines.join('\n');
 }
 
-export function formatMeleeDeck(deck: Deck) {
+export function formatMeleeDeck(deck: Pick<Deck, 'legends' | 'cards' | 'sideboard'>) {
   const line = (slug: string, qty: number) => {
     const card = BY_SLUG.get(slug);
     return `${qty} ${card?.sub ? `${card.name} | ${card.sub}` : card?.name ?? slug}`;

@@ -40,12 +40,18 @@ export function MetaOverview() {
           <article>
             <h3>BBG control led in wins</h3>
             <p>Alt / Hanako / Jackie recorded {bbg.wins} event wins and {bbg.topEight} Top 8 finishes. Hold a second threat in reserve when Towerfall can punish a wide board.</p>
-            <a href={crewHref(bbg.key)}>See BBG’s results</a>
+            <div className="meta-brief-links">
+              <a href={crewHref(bbg.key)}>See BBG’s results</a>
+              <a href={guideHref('baby-girl-bbg')}>Read the BBG guide</a>
+            </div>
           </article>
           <article>
             <h3>Jackie / Padre / Streetkid kept placing</h3>
             <p>{jackie.topEight} of its {jackie.entries} entries reached Top 8, with {jackie.wins} wins. Expect to defend against early pressure and keep a blocker ready.</p>
-            <a href={crewHref(jackie.key)}>See Jackie’s results</a>
+            <div className="meta-brief-links">
+              <a href={crewHref(jackie.key)}>See Jackie’s results</a>
+              <a href={guideHref('jackie-padre-streetkid')}>Read the Jackie guide</a>
+            </div>
           </article>
         </div>
       </section>

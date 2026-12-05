@@ -1,14 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { CardImg, Pip } from '../components/bits';
+import { ViewTabs } from '../components/ui';
 import { VaultSelect } from '../components/VaultSelect';
-import { BY_SLUG, COLORS, RECOMMENDED, type Color } from '../lib/data';
+import { BY_SLUG, COLORS, RECOMMENDED, type Color, type RecommendedDeck } from '../lib/data';
 import { estimateText } from '../lib/currency';
 import { CLOSE_THRESHOLD, completion, deckFromRecommended, costRank, matchesFilter, validate, type BuildFilter } from '../lib/decks';
 import { useStore, type Deck } from '../lib/store';
 import { communityCrewMatches, communityPopularityLabel } from '../lib/communityPopularity';
 import { competitiveGuides } from '../data/competitive-guides';
 import { crewKey, dateRange, latestShowdown } from '../data/showdown-meta';
-import { metaHref, replaceMetaFilters } from '../lib/metaNavigation';
+import { metaHref, openMetaHref, replaceMetaFilters } from '../lib/metaNavigation';
+import { GuideDecklist } from './GuideDecklist';
 
 const KIND_LABEL = { budget: 'Budget', meta: 'Community meta', brew: 'Brew' } as const;
 const LS_KEY = 'cptv.meta.filters.v1';
@@ -52,7 +54,33 @@ function loadFilters(): Filters {
   }
 }
 
-export function CuratedDecks({ query, guide, onOpen, openInBuilder, onPlayAgainst }: { query: string; guide?: string; onOpen: (slug: string) => void; openInBuilder: (id: string) => void; onPlayAgainst?: (deck: Deck, curatedId: string) => void }) {
+const guideTabs = [{ id: 'plan', label: 'Game plan' }, { id: 'decklist', label: 'Decklist' }] as const;
+
+function GuideContent({ deck, showDecklist, query, onOpen, plan, legality }: {
+  deck: RecommendedDeck;
+  showDecklist: boolean;
+  query: string;
+  onOpen: (slug: string) => void;
+  plan: ReactNode;
+  legality: ReactNode;
+}) {
+  const tab = showDecklist ? 'decklist' : 'plan';
+  return (
+    <>
+      <div className="guide-content-nav">
+        <ViewTabs id="guide-content" label="Guide sections" tabs={guideTabs} value={tab}
+          onChange={(next) => openMetaHref(metaHref('guides', { guide: deck.id, q: query, section: next === 'decklist' ? next : undefined }))} />
+        {legality}
+      </div>
+      <div id="guide-content-panel-plan" role="tabpanel" aria-labelledby="guide-content-tab-plan" tabIndex={0} hidden={tab !== 'plan'}>{plan}</div>
+      <div id="guide-content-panel-decklist" role="tabpanel" aria-labelledby="guide-content-tab-decklist" tabIndex={0} hidden={!showDecklist}>
+        <GuideDecklist deck={deck} onOpen={onOpen} />
+      </div>
+    </>
+  );
+}
+
+export function CuratedDecks({ query, guide, decklist, onOpen, openInBuilder, onPlayAgainst }: { query: string; guide?: string; decklist: boolean; onOpen: (slug: string) => void; openInBuilder: (id: string) => void; onPlayAgainst?: (deck: Deck, curatedId: string) => void }) {
   const { owned, collectionReady, collectionError, retryCollection } = useStore();
   const [f, setF] = useState<Filters>(loadFilters);
   const set = (patch: Partial<Filters>) => {
@@ -150,6 +178,30 @@ export function CuratedDecks({ query, guide, onOpen, openInBuilder, onPlayAgains
           {shown.map(({ deck: d, legal, fit, crewMatches, showdownEntries }) => {
             const tactics = competitiveGuides[d.id];
             const base = d.base ? RECOMMENDED.find((item) => item.id === d.base)?.name : null;
+            const plan = (
+              <div className="meta-game-plan">
+                <div>
+                  {tactics && <><h4>Recognise it</h4><p>{tactics.recognise}</p></>}
+                  <h4>Game plan</h4>
+                  <ol>{d.plan.map((line, index) => <li key={index}>{line}</li>)}</ol>
+                  <h4>Key cards</h4>
+                  <ul>{d.keyCards.map((card) => (
+                    <li key={card.slug}><button className="linklike" type="button" onClick={() => onOpen(card.slug)}>{BY_SLUG.get(card.slug)?.display}</button> · {card.why}</li>
+                  ))}</ul>
+                </div>
+                <div>
+                  <h4>Mulligan</h4><p>{d.mulligan}</p>
+                  {tactics && <p>{tactics.keep}</p>}
+                  {tactics && <><h4>Playing against this deck</h4><p>{tactics.response}</p></>}
+                  <h4>Weak spots</h4><p>{d.weaknesses}</p>
+                  {active && showdownEntries !== undefined && <p><a href={metaHref('results', { week: latestShowdown.end, crew: crewKey(d.legends) })}>See this crew’s Showdown results</a></p>}
+                  <h4>Source</h4><p>{d.sourceUrl ? <a href={d.sourceUrl} target="_blank" rel="noreferrer">{d.source}</a> : d.source}</p>
+                  <p><b>Editorial confidence</b> · {d.confidence}</p>
+                  {base && <p><b>Upgrade of</b> · {base}</p>}
+                </div>
+              </div>
+            );
+            const legality = <span className={`badge meta-legal ${legal ? 'ok' : 'low'}`}>{legal ? 'Legal deck' : 'Check legality'}</span>;
             return (
               <article key={d.id} className="meta-curated-card panel" data-guide-detail={!!active || undefined} aria-labelledby={`deck-${d.id}`}>
                 <div className="meta-curated-main">
@@ -180,31 +232,13 @@ export function CuratedDecks({ query, guide, onOpen, openInBuilder, onPlayAgains
                   </div>
                 </div>
                 <div className="meta-curated-detail-row">
-                  <details key={active ? d.id : 'list'} className="meta-disclosure meta-curated-details" open={active ? true : undefined}>
-                    <summary>Game plan</summary>
-                    <div className="meta-game-plan">
-                      <div>
-                        {tactics && <><h4>Recognise it</h4><p>{tactics.recognise}</p></>}
-                        <h4>Game plan</h4>
-                        <ol>{d.plan.map((line, index) => <li key={index}>{line}</li>)}</ol>
-                        <h4>Key cards</h4>
-                        <ul>{d.keyCards.map((card) => (
-                          <li key={card.slug}><button className="linklike" type="button" onClick={() => onOpen(card.slug)}>{BY_SLUG.get(card.slug)?.display}</button> · {card.why}</li>
-                        ))}</ul>
-                      </div>
-                      <div>
-                        <h4>Mulligan</h4><p>{d.mulligan}</p>
-                        {tactics && <p>{tactics.keep}</p>}
-                        {tactics && <><h4>Playing against this deck</h4><p>{tactics.response}</p></>}
-                        <h4>Weak spots</h4><p>{d.weaknesses}</p>
-                        {active && showdownEntries !== undefined && <p><a href={metaHref('results', { week: latestShowdown.end, crew: crewKey(d.legends) })}>See this crew’s Showdown results</a></p>}
-                        <h4>Source</h4><p>{d.sourceUrl ? <a href={d.sourceUrl} target="_blank" rel="noreferrer">{d.source}</a> : d.source}</p>
-                        <p><b>Editorial confidence</b> · {d.confidence}</p>
-                        {base && <p><b>Upgrade of</b> · {base}</p>}
-                      </div>
-                    </div>
-                  </details>
-                  <span className={`badge meta-legal ${legal ? 'ok' : 'low'}`}>{legal ? 'Legal deck' : 'Check legality'}</span>
+                  {active ? <GuideContent key={d.id} deck={d} showDecklist={decklist} query={query} onOpen={onOpen} plan={plan} legality={legality} /> : <>
+                    <details className="meta-disclosure meta-curated-details">
+                      <summary>Game plan</summary>
+                      {plan}
+                    </details>
+                    {legality}
+                  </>}
                 </div>
               </article>
             );
