@@ -327,3 +327,32 @@
   .meta-finishes li { grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-2); }
   .meta-finishes .btn { grid-column: 2; justify-self: start; }
 }
+
+.guide-content-nav, .guide-decklist-tools, .guide-decklist-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+}
+.guide-content-nav, .guide-decklist-tools { justify-content: space-between; }
+.guide-content-nav .meta-legal { position: static; }
+.guide-decklist-tools { margin: var(--space-4) 0 var(--space-3); }
+.guide-decklist-tools .meta-data-note { margin: 0; }
+.guide-decklist-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--space-4); }
+.guide-decklist-group { width: 100%; border-collapse: collapse; font-size: 14px; }
+.guide-decklist-group caption {
+  padding: var(--space-2) var(--space-3); text-align: start; background: var(--color-canvas-deep);
+  font: 700 23px/1.15 var(--font-display);
+}
+.guide-decklist-group caption span { margin-inline-start: var(--space-1); color: var(--color-text-muted); font: 400 12px/1 var(--font-mono); }
+.guide-decklist-group :is(th, td) { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-divider); }
+.guide-decklist-group th { text-align: start; overflow-wrap: anywhere; }
+.guide-decklist-group :is(td, th:not(:first-child)) { width: 4.5rem; text-align: end; white-space: nowrap; font-family: var(--font-mono); }
+.guide-decklist-group thead th { color: var(--color-text-muted); font-size: 12px; }
+.guide-decklist-group tbody th { font-weight: 500; }
+.guide-decklist-group button { text-align: start; }
+.guide-decklist-group [data-complete] { color: var(--color-success); }
+.guide-decklist-empty { margin: var(--space-3) 0; }
+
+@media (max-width: 760px) {
+  .guide-decklist-groups { grid-template-columns: minmax(0, 1fr); }
+  .guide-decklist-group :is(td, th:not(:first-child)) { width: 3.5rem; padding-inline: var(--space-2); }
+  .guide-decklist-actions :is(.btn, .chip) { min-height: 42px; padding-inline: var(--space-2); }
+}

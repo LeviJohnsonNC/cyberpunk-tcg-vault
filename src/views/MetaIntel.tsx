@@ -31,7 +31,7 @@ export function MetaIntel({ query, onOpen, openInBuilder, onPlayAgainst }: {
       </nav>
       {view === 'overview' && <MetaOverview />}
       {view === 'results' && <MetaResults params={params} />}
-      {view === 'guides' && <CuratedDecks query={params.get('q') ?? ''} guide={params.get('guide') ?? undefined}
+      {view === 'guides' && <CuratedDecks query={params.get('q') ?? ''} guide={params.get('guide') ?? undefined} decklist={params.get('section') === 'decklist'}
         onPlayAgainst={onPlayAgainst} onOpen={onOpen} openInBuilder={openInBuilder} />}
       {view === 'rules' && <MetaRules />}
     </section>
