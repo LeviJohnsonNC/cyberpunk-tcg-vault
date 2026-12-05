@@ -5,6 +5,7 @@
 - This repository, `LeviJohnsonNC/cyberpunk-tcg-vault`, is the only codebase in scope. The production site is [cyberpunkvault.com](https://www.cyberpunkvault.com).
 - Verify current behavior against the relevant branch, pull request, or deployment before making claims. Identify what you inspected when behavior differs across them.
 - Make changes on a branch. Ask Levi before merging or taking production actions such as deploying to production, changing production configuration, or writing to production data.
+- When implementation work is complete, open a pull request and include its link in the handoff. Include verification results and any known failures in the pull request.
 
 ## Setup and verification
 

@@ -6,7 +6,9 @@ import { estimateText } from '../lib/currency';
 import { CLOSE_THRESHOLD, completion, deckFromRecommended, costRank, matchesFilter, validate, type BuildFilter } from '../lib/decks';
 import { useStore, type Deck } from '../lib/store';
 import { communityCrewMatches, communityPopularityLabel } from '../lib/communityPopularity';
-import { showdownCrewEntries, showdownMeta } from '../data/showdown-meta';
+import { competitiveGuides } from '../data/competitive-guides';
+import { crewKey, dateRange, latestShowdown } from '../data/showdown-meta';
+import { metaHref, replaceMetaFilters } from '../lib/metaNavigation';
 
 const KIND_LABEL = { budget: 'Budget', meta: 'Community meta', brew: 'Brew' } as const;
 const LS_KEY = 'cptv.meta.filters.v1';
@@ -27,11 +29,13 @@ interface Filters {
 }
 
 const DEFAULTS: Filters = { build: 'all', colors: [], sort: 'fit' };
+const showdownEntriesByCrew = new Map(latestShowdown.crews.map(({ key, entries }) => [key, entries]));
 const LISTS = RECOMMENDED.map((deck) => ({
   deck,
   legal: validate({ ...deck, sideboard: {} }).legal,
   crewMatches: communityCrewMatches(deck.legends),
-  showdownEntries: showdownCrewEntries(deck.legends),
+  showdownEntries: showdownEntriesByCrew.get(crewKey(deck.legends)),
+  search: [deck.name, deck.archetype, ...deck.legends.map((slug) => BY_SLUG.get(slug)?.display)].join(' ').toLowerCase(),
 }));
 const needsVault = (sort: SortKey) => sort === 'fit' || sort === 'cost';
 
@@ -48,7 +52,7 @@ function loadFilters(): Filters {
   }
 }
 
-export function CuratedDecks({ onOpen, openInBuilder, onPlayAgainst }: { onOpen: (slug: string) => void; openInBuilder: (id: string) => void; onPlayAgainst?: (deck: Deck, curatedId: string) => void }) {
+export function CuratedDecks({ query, guide, onOpen, openInBuilder, onPlayAgainst }: { query: string; guide?: string; onOpen: (slug: string) => void; openInBuilder: (id: string) => void; onPlayAgainst?: (deck: Deck, curatedId: string) => void }) {
   const { owned, collectionReady, collectionError, retryCollection } = useStore();
   const [f, setF] = useState<Filters>(loadFilters);
   const set = (patch: Partial<Filters>) => {
@@ -63,7 +67,10 @@ export function CuratedDecks({ onOpen, openInBuilder, onPlayAgainst }: { onOpen:
 
   const scored = useMemo(() => LISTS.map((item) => ({ ...item, fit: collectionReady ? completion(item.deck, owned) : null })), [collectionReady, owned]);
   const sort = !collectionReady && needsVault(f.sort) ? 'name' : f.sort;
-  const shown = scored
+  const active = scored.find(({ deck }) => deck.id === guide);
+  const words = query.trim().toLowerCase().split(/\s+/);
+  const shown = active ? [active] : scored
+    .filter(({ search }) => words.every((word) => search.includes(word)))
     .filter(({ deck, fit }) => (!fit || matchesFilter(fit, f.build)) && (!f.colors.length || deck.colors.some((color) => f.colors.includes(color))))
     .sort((a, b) => {
       const byName = a.deck.name.localeCompare(b.deck.name);
@@ -80,70 +87,79 @@ export function CuratedDecks({ onOpen, openInBuilder, onPlayAgainst }: { onOpen:
   return (
     <section aria-labelledby="meta-curated-title">
       <header className="meta-section-head">
-        <h2 id="meta-curated-title">Curated decks</h2>
-        <p>See what you own and what it would cost to finish a list.</p>
+        <h2 id="meta-curated-title">Deck Guides</h2>
       </header>
+      {active && <a className="meta-back" href={metaHref('guides', { q: query })}>‹ All deck guides</a>}
+      {guide && !active && <p role="status" className="callout">This deck guide is unavailable.</p>}
       {!collectionReady && (
         <div className="callout meta-curated-status" role={collectionError ? 'alert' : 'status'}>
-          {collectionError ? <>Couldn’t load your vault. You can still browse all curated decks. <button className="linklike" onClick={retryCollection}>Try again</button></>
+          {collectionError ? <>Couldn’t load your vault. Deck guides are still available. <button className="linklike" onClick={retryCollection}>Try again</button></>
             : 'Loading your vault for ownership and cost estimates. You can browse the lists now.'}
         </div>
       )}
-      <div className="meta-curated-filters">
-        <div className="meta-option">
-          <span className="meta-control-label" id="meta-status-label">Copies owned</span>
-          <div className="chips" role="group" aria-labelledby="meta-status-label">
-            {(['all', 'close', 'owned'] as const).map((status) => (
-              <button key={status} type="button" className="chip" aria-pressed={(collectionReady ? f.build : 'all') === status}
-                disabled={!collectionReady} onClick={() => set({ build: status })}>{BUILD_LABEL[status]}</button>
-            ))}
+      {!active && <>
+        <div className="meta-option meta-guide-search">
+          <label className="meta-control-label" htmlFor="meta-guide-search">Search decks and Legends</label>
+          <input className="input" id="meta-guide-search" type="search" value={query} placeholder="e.g. Smasher Gear"
+            onChange={(event) => replaceMetaFilters(metaHref('guides', { q: event.target.value }))} />
+        </div>
+        <div className="meta-curated-filters">
+          <div className="meta-option">
+            <span className="meta-control-label" id="meta-status-label">Copies owned</span>
+            <div className="chips" role="group" aria-labelledby="meta-status-label">
+              {(['all', 'close', 'owned'] as const).map((status) => (
+                <button key={status} type="button" className="chip" aria-pressed={(collectionReady ? f.build : 'all') === status}
+                  disabled={!collectionReady} onClick={() => set({ build: status })}>{BUILD_LABEL[status]}</button>
+              ))}
+            </div>
+          </div>
+          <div className="meta-option">
+            <span className="meta-control-label" id="meta-colors-label">Includes any selected colour</span>
+            <div className="chips" role="group" aria-labelledby="meta-colors-label">
+              {COLORS.map((color) => (
+                <button key={color} type="button" className={`chip c-${color}${f.colors.includes(color) ? ' on' : ''}`} aria-pressed={f.colors.includes(color)}
+                  onClick={() => set({ colors: f.colors.includes(color) ? f.colors.filter((c) => c !== color) : [...f.colors, color] })}>{color}</button>
+              ))}
+            </div>
+          </div>
+          <div className="meta-option meta-curated-sort">
+            <label className="meta-control-label" htmlFor="meta-sort">Sort by</label>
+            <VaultSelect id="meta-sort" value={sort} onValueChange={(value) => set({ sort: value as SortKey })}
+              options={SORTS.map((option) => ({ ...option, disabled: !collectionReady && needsVault(option.value) }))} />
           </div>
         </div>
-        <div className="meta-option">
-          <span className="meta-control-label" id="meta-colors-label">Includes any selected colour</span>
-          <div className="chips" role="group" aria-labelledby="meta-colors-label">
-            {COLORS.map((color) => (
-              <button key={color} type="button" className={`chip c-${color}${f.colors.includes(color) ? ' on' : ''}`} aria-pressed={f.colors.includes(color)}
-                onClick={() => set({ colors: f.colors.includes(color) ? f.colors.filter((c) => c !== color) : [...f.colors, color] })}>{color}</button>
-            ))}
-          </div>
-        </div>
-        <div className="meta-option meta-curated-sort">
-          <label className="meta-control-label" htmlFor="meta-sort">Sort by</label>
-          <VaultSelect id="meta-sort" value={sort} onValueChange={(value) => set({ sort: value as SortKey })}
-            options={SORTS.map((option) => ({ ...option, disabled: !collectionReady && needsVault(option.value) }))} />
-        </div>
-      </div>
-      <p className="meta-list-count" role="status">{shown.length} of {LISTS.length} decks</p>
-      {sort === 'popularity' && <p className="meta-popularity-source">
-        {communityPopularityLabel}
-      </p>}
-      {sort === 'showdown' && <p className="meta-popularity-source">
-        Entries with the same three Legends among {showdownMeta.entries} published Showdown lists.
-        {' '}<a href={showdownMeta.source}>{showdownMeta.window} report</a>. Crews outside its entry chart appear last.
-      </p>}
+        <p className="meta-list-count" role="status">{shown.length} of {LISTS.length} decks</p>
+        {sort === 'popularity' && <p className="meta-popularity-source">
+          {communityPopularityLabel}
+        </p>}
+        {sort === 'showdown' && <p className="meta-popularity-source">
+          Entries with the same three Legends among {latestShowdown.entries} verified Showdown lists.
+          {' '}<a href={metaHref('results', { week: latestShowdown.end })}>{dateRange(latestShowdown.start, latestShowdown.end)} results</a>.
+        </p>}
+      </>}
       {shown.length === 0 ? (
         <div className="panel meta-state">
           <h3>No deck matches these filters</h3>
           <p>{collectionReady && !owned.size ? 'Your vault is empty. Show all decks to explore the lists.' : closest?.fit
             ? `Closest overall is ${closest.deck.name} at ${closest.fit.pct}% owned. Cost to finish: ${estimateText(closest.fit.estimate)}.`
             : 'Try another colour or show all decks.'}</p>
-          <button className="btn quiet" onClick={() => set({ build: 'all', colors: [] })}>Show all decks</button>
+          <button className="btn quiet" onClick={() => { set({ build: 'all', colors: [] }); replaceMetaFilters(metaHref('guides')); }}>Show all decks</button>
         </div>
       ) : (
         <div className="meta-curated-list">
           {shown.map(({ deck: d, legal, fit, crewMatches, showdownEntries }) => {
+            const tactics = competitiveGuides[d.id];
             const base = d.base ? RECOMMENDED.find((item) => item.id === d.base)?.name : null;
             return (
-              <article key={d.id} className="meta-curated-card panel" aria-labelledby={`deck-${d.id}`}>
+              <article key={d.id} className="meta-curated-card panel" data-guide-detail={!!active || undefined} aria-labelledby={`deck-${d.id}`}>
                 <div className="meta-curated-main">
                   <div className="meta-curated-art" aria-label="Legend cards">
                     {d.legends.map((slug) => <button key={slug} type="button" title={BY_SLUG.get(slug)?.display}
                       aria-label={`Open ${BY_SLUG.get(slug)?.display}`} onClick={() => onOpen(slug)}><CardImg slug={slug} alt="" /></button>)}
                   </div>
                   <div className="meta-curated-identity">
-                    <div className="meta-category">{KIND_LABEL[d.kind]} <span>·</span> {d.archetype}</div>
-                    <h3 id={`deck-${d.id}`}>{d.name}</h3>
+                    <div className="meta-category">{d.sourceUrl ? 'Tournament finish' : KIND_LABEL[d.kind]} <span>·</span> {d.archetype}</div>
+                    <h3 id={`deck-${d.id}`}>{active ? d.name : <a href={metaHref('guides', { guide: d.id, q: query })}>{d.name}</a>}</h3>
                     <div className="meta-deck-colours"><span aria-hidden="true">{d.colors.map((color) => <Pip key={color} color={color} bare />)}</span> {d.colors.join(' / ')}</div>
                     {sort === 'popularity' && <p className="meta-popularity-count">{crewMatches} public {crewMatches === 1 ? 'deck' : 'decks'} with this crew</p>}
                     {sort === 'showdown' && showdownEntries !== undefined && <p className="meta-popularity-count">{showdownEntries} Showdown entries with this crew</p>}
@@ -164,11 +180,11 @@ export function CuratedDecks({ onOpen, openInBuilder, onPlayAgainst }: { onOpen:
                   </div>
                 </div>
                 <div className="meta-curated-detail-row">
-                  <details className="meta-disclosure meta-curated-details">
+                  <details key={active ? d.id : 'list'} className="meta-disclosure meta-curated-details" open={active ? true : undefined}>
                     <summary>Game plan</summary>
                     <div className="meta-game-plan">
                       <div>
-                        <p>{d.summary}</p>
+                        {tactics && <><h4>Recognise it</h4><p>{tactics.recognise}</p></>}
                         <h4>Game plan</h4>
                         <ol>{d.plan.map((line, index) => <li key={index}>{line}</li>)}</ol>
                         <h4>Key cards</h4>
@@ -178,7 +194,10 @@ export function CuratedDecks({ onOpen, openInBuilder, onPlayAgainst }: { onOpen:
                       </div>
                       <div>
                         <h4>Mulligan</h4><p>{d.mulligan}</p>
+                        {tactics && <p>{tactics.keep}</p>}
+                        {tactics && <><h4>Playing against this deck</h4><p>{tactics.response}</p></>}
                         <h4>Weak spots</h4><p>{d.weaknesses}</p>
+                        {active && showdownEntries !== undefined && <p><a href={metaHref('results', { week: latestShowdown.end, crew: crewKey(d.legends) })}>See this crew’s Showdown results</a></p>}
                         <h4>Source</h4><p>{d.sourceUrl ? <a href={d.sourceUrl} target="_blank" rel="noreferrer">{d.source}</a> : d.source}</p>
                         <p><b>Editorial confidence</b> · {d.confidence}</p>
                         {base && <p><b>Upgrade of</b> · {base}</p>}

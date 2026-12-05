@@ -5,11 +5,12 @@ Repo: `cyberpunk-tcg-vault`. A Night City-styled collection tracker, price book 
 - **Collection:** the full card database (152 cards, every printing) with search, sort and filters (colour, type, rarity, cost, sell tag) and one-click quantity edits.
 - **Price book:** TCGplayer market prices in USD or CAD (toggle in the header), with value by rarity and colour, a price-confidence flag on every card, trade-binder extras and CSV export.
 - **Deck builder:** pick a three-Legend crew and see per-colour RAM limits enforced live. It checks 40-50 card decks, the 3-copy cap and the 7-card sideboard, and shows the cost curve, sellable count, which cards you own versus need, and the CAD cost to finish the deck.
-- **Meta intel:** a rules primer, public deck data, Night City Showdown results, 19 curated decks across all four colours with a "decks I can build" filter (all / 80%+ owned / fully owned), and **Built from your vault**: an instant, deterministic auto-builder that tries every Legend crew you own and returns the best three legal decks, with optional steering (colours, style, must-include cards) and priced upgrade suggestions. Signed-in users can **Refine with AI**: a language model tunes one build against your full pool and explains the game plan, mulligan and swaps. The model only proposes; the server repairs and re-validates its list, so the result is always legal and built from cards you own. Prices always come from our data, never the model.
+- **Build from my cards:** in Deck Builder, generate legal decks from your collection, steer by colour, playstyle, or key cards, and see priced upgrades. Signed-in users can refine a build with AI. The server validates the proposed list against deck rules and owned copies.
+- **Meta:** read the weekly Constructed briefing, browse Night City Showdown results, compare those results with trends from public deck builds, and search 19 deck guides. Guides show how much of the list you own and the estimated cost to finish it.
 - **Music:** an optional soundtrack player (never autoplays). Tracks live in `public/music/`, listed in `src/lib/playlist.ts`.
 - **Demo mode:** try everything with a sample collection, no sign-in, nothing saved.
 - **Feedback:** an in-app form (stored in Supabase) plus a How it works page.
-- **Upgrade planner:** from the Deck Builder, a Meta Intel auto-build or a freshly logged starter, see up to three legal upgrade options (Strongest, Fewest changes, Best value) for a $0, $10, $25 or custom budget in USD or CAD: cuts, adds, owned vs to-buy copies, the price basis and the cost to finish the deck. Lock cards to keep them. Read-only, no sign-in or AI needed.
+- **Upgrade planner:** from the Deck Builder, a collection auto-build or a freshly logged starter, see up to three legal upgrade options (Strongest, Fewest changes, Best value) for a $0, $10, $25 or custom budget in USD or CAD: cuts, adds, owned vs to-buy copies, the price basis and the cost to finish the deck. Lock cards to keep them. Read-only, no sign-in or AI needed.
 - **Starter decks:** "I own The Heist / Embracing Power" logs the whole box (3 Legends + 40 cards, Retail or Beta printing) in one step, from the official WeirdCo decklists.
 - **Add cards:** search, scan with the live camera, or upload photos. Photo scans use the printed collector number and set code to suggest an exact printing. Review the suggestions before saving and choose a printing for any ambiguous matches.
 - **Accounts:** email magic-link login through Supabase, with per-user collections and decks protected by row-level security. Without Supabase configured, the app runs in local mode (browser storage).
@@ -31,7 +32,7 @@ Repo: `cyberpunk-tcg-vault`. A Night City-styled collection tracker, price book 
 npm install
 npm run dev            # http://localhost:5173 (uses .env.production values for Supabase if no .env.local)
 node scripts/sync-data.mjs   # refresh cards + prices + FX + community deck statistics
-node scripts/sync-community-meta.mjs   # refresh Learn’s community deck statistics
+node scripts/sync-community-meta.mjs   # refresh community deck statistics in Meta
 ```
 
 To test photo scanning locally, use `vercel dev` with the server env vars below.
@@ -82,9 +83,17 @@ Support targets maintained Chrome, Edge, and Firefox releases and Safari 18+. Ne
 4. *(Optional)* Enable **Web Analytics** in Vercel to count visits and screen views. Redeploy if the tracking script is unavailable after enabling it.
 
 ### 3. GitHub Actions
-`.github/workflows/sync-data.yml` refreshes cards, prices, the USD→CAD rate and community deck statistics daily. The Learn charts count one entry per public Constructed deck updated in the latest 30 calendar days (UTC), using the three Legends and crew colours in the official Community Decks feed. The Curated Decks popularity sort counts how often each exact three-Legend crew appears in that same sample. A failed community refresh leaves the last successful snapshot available. Make sure **Settings → Actions → General → Workflow permissions** is set to **Read and write** so the bot can commit.
+`.github/workflows/sync-data.yml` refreshes cards, prices, the USD→CAD rate and community deck statistics daily. The Meta Overview counts one entry per public Constructed deck updated in the latest 30 calendar days (UTC), using the three Legends and crew colours in the official Community Decks feed. The Deck Guides popularity sort counts how often each exact three-Legend crew appears in that same sample. A failed community refresh leaves the last successful snapshot available. Make sure **Settings → Actions → General → Workflow permissions** is set to **Read and write** so the bot can commit.
 
-The dated Showdown snapshot and curated crew counts in `src/data/showdown-meta.ts` come from the linked report on published Melee results. Update them together when replacing the snapshot.
+### Weekly Showdown results
+
+Use a clean checkout of the [Night City Meta source](https://github.com/nikiva-dev/night-city-meta) and the date range from its published weekly report. Import each completed week with its report ID, start date and end date.
+
+```bash
+node scripts/import-showdown-meta.mjs /path/to/night-city-meta w3:2026-11-28:2026-12-04
+```
+
+The import records the source revision, preserves other weeks, and matches each exported crew to three distinct Vault Legends. Check the reported list coverage and the verified crew counts in Tournament Results before writing the next briefing in `MetaOverview.tsx`.
 
 The same sync retains daily USD quotes by exact printing for the Price Book trend and card drawer. To backfill, extract the dated [TCGCSV archives](https://tcgcsv.com/faq) and pass their date directories to `node scripts/backfill-daily-prices.mjs <YYYY-MM-DD directory> ...`. The backfill matches Cyberpunk quotes by TCGplayer product ID and finish.
 
@@ -108,7 +117,7 @@ Two separate questions, two functions in `src/lib/data.ts`:
 
 The Price Book trend uses exact-printing market quotes with today’s quantities. Each day shows its own coverage. The change compares the copies with quotes on both the earliest comparable day in the window and the latest snapshot.
 
-**What would one playable copy cost to buy?** (`acquireQuote`, used by the Deck Builder, Meta Intel, auto-build suggestions, Refine and the Upgrade Planner)
+**What would one playable copy cost to buy?** (`acquireQuote`, used by the Deck Builder, Deck Guides, auto-build suggestions, Refine and the Upgrade Planner)
 - The cheapest direct quote on a named printing: any market price beats any listing. The estimate names the printing, its basis and the TCGplayer link. Valuation proxies never count.
 - Partial estimates read like "$12.40 USD + 2 unpriced copies". "Nothing to buy" only means zero missing copies, and incomplete estimates never rank as cheapest to finish.
 
