@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, lazy, Suspense, useMemo, useRef, useState } from 'react';
 import { RECOMMENDED, type Card } from '../lib/data';
 import { addDeckCard, formatDeckText, formatMeleeDeck, newDeck, readDeckDraft, readDeckText, rememberDeckDraft, SAMPLE_DRAFT_OWNER, totalCopies, type DeckDraft, type DeckZone } from '../lib/deckDraft';
 import { deckFromRecommended, deckNeed, purchaseEstimate, validate } from '../lib/decks';
@@ -9,7 +9,10 @@ import { ShareDialog } from '../components/ShareDialog';
 import { HandTester, type TestDeck } from '../components/HandTester';
 import { DeckCardPool } from './DeckCardPool';
 import { DeckWorkbenchChecks, DeckWorkbenchList, DeckWorkbenchMissing } from './DeckWorkbenchPane';
+import { vaultBuildHref } from '../lib/metaNavigation';
 import './deck-builder.css';
+
+const VaultBuilds = lazy(async () => ({ default: (await import('../components/VaultBuilds')).VaultBuilds }));
 
 type MobileView = 'pool' | 'deck';
 type Pane = 'list' | 'checks' | 'missing';
@@ -19,12 +22,21 @@ const splitWorkbench = () => window.matchMedia('(max-width: 1000px)').matches;
 
 type BuilderProps = {
   onOpen: (slug: string) => void; initialDeck?: string; onConsumeDeck: () => void; mobile: boolean;
+  fromVault?: boolean; goAdd: () => void;
   onPlay?: (draft: DeckDraft) => void; onPlayAgainst?: (draft: DeckDraft) => void; onResume?: () => void; resumeEnded?: boolean;
 };
 
 export function DeckBuilder(props: BuilderProps) {
   const { ready, session, demo } = useStore();
   const owner = demo ? SAMPLE_DRAFT_OWNER : session?.user.id ?? 'local';
+  if (props.fromVault) return <section className="vault-build-page">
+    <Masthead eyebrow="The Afterlife / Crew Builder" title="Deck Builder">
+      <a className="btn quiet" href="#/builder">Back to workbench</a>
+    </Masthead>
+    <Suspense fallback={<p role="status">Opening collection builder…</p>}>
+      <VaultBuilds onOpen={props.onOpen} goAdd={props.goAdd} />
+    </Suspense>
+  </section>;
   if (!ready) return <section>
     <Masthead eyebrow="The Afterlife / Crew Builder" title="Deck Builder" />
     <p className="callout section-gap" role="status">Opening your workbench…</p>
@@ -302,6 +314,7 @@ function DeckWorkbench({ owner, onOpen, initialDeck, onConsumeDeck, onPlay, onPl
         </div>
         <div className="workbench-actions">
           <button type="button" className="btn quiet" disabled={saving || deleting} aria-haspopup="dialog" onClick={openLoad}>Load deck</button>
+          <a className="btn quiet" href={vaultBuildHref}>Build from my cards</a>
           <button type="button" className="btn" disabled={saving || deleting} onClick={() => void save()}>Save deck</button>
           <button type="button" className="btn quiet" aria-haspopup="dialog" onClick={() => setTesting([{ label: 'This deck', ...structuredClone(deck) }])}>Test hand</button>
           {onPlay && <button type="button" className={onResume ? 'btn quiet' : 'btn ghost'} disabled={saving || deleting} onClick={() => {

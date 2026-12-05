@@ -1,6 +1,6 @@
 import { useMemo, useState, type RefObject } from 'react';
 import { CardImg, Pip } from '../components/bits';
-import { COLORS, TYPES, fitsRam, searchCards, type Card, type CardType } from '../lib/data';
+import { COLORS, TYPES, fitsRam, isDeckbuildingCard, searchCards, type Card, type CardType } from '../lib/data';
 import type { DeckZone } from '../lib/deckDraft';
 import { COPY_MAX } from '../lib/decks';
 import type { Deck } from '../lib/store';
@@ -31,7 +31,7 @@ export function DeckCardPool({ mobile, deck, owned, ownershipReady, limits, zone
 
   const pool = useMemo(() => {
     const activeType = pickingLegend ? 'Legend' : type;
-    return searchCards(search).filter((card) => card.legal === 'legal' && card.text
+    return searchCards(search).filter((card) => isDeckbuildingCard(card) && card.text
       && (!activeType || card.type === activeType)
       && (pickingLegend || !colors.length || colors.includes(card.color))
       && (!ownershipReady || !ownedOnly || owned.has(card.slug))

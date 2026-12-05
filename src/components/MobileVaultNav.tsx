@@ -11,7 +11,7 @@ const links = [
   { id: 'add', label: 'Add', icon: 'M12 5v14M5 12h14' },
   { id: 'builder', label: 'Decks', icon: 'M7 4h11v15H7zM4 7v14h11M10 8h5m-5 4h5' },
   { id: 'play', label: 'Play', icon: 'M7 4.5 20 12 7 19.5z' },
-  { id: 'meta', label: 'Intel', icon: 'M3 12a9 9 0 0 0 18 0M12 3a9 9 0 0 0-9 9m9-9a9 9 0 0 1 9 9m-9 0 6-6M8 12a4 4 0 0 0 8 0' },
+  { id: 'meta', label: 'Meta', icon: 'M3 12a9 9 0 0 0 18 0M12 3a9 9 0 0 0-9 9m9-9a9 9 0 0 1 9 9m-9 0 6-6M8 12a4 4 0 0 0 8 0' },
 ] satisfies { id: PrimaryTab; label: string; icon: string }[];
 
 export function MobileVaultNav({ tab, onEnterPlay }: { tab: TabId; onEnterPlay?: () => void }) {

@@ -40,7 +40,7 @@ function lazyScreen<P extends object>(label: string, load: () => Promise<{ defau
 const CardDrawer = lazy(() => import('./components/CardDrawer').then((module) => ({ default: module.CardDrawer })));
 const PriceBook = lazyScreen('Price Book', async () => ({ default: (await import('./views/PriceBook')).PriceBook }));
 const DeckBuilder = lazyScreen('Deck Builder', async () => ({ default: (await import('./views/DeckBuilder')).DeckBuilder }));
-const MetaIntel = lazyScreen('Meta Intel', async () => ({ default: (await import('./views/MetaIntel')).MetaIntel }));
+const MetaIntel = lazyScreen('Meta', async () => ({ default: (await import('./views/MetaIntel')).MetaIntel }));
 const AddCards = lazyScreen('Add Cards', async () => ({ default: (await import('./views/AddCards')).AddCards }));
 const HowItWorks = lazyScreen('How it works', async () => ({ default: (await import('./views/HowItWorks')).HowItWorks }));
 const UpgradePlanner = lazyScreen('Upgrade planner', async () => ({ default: (await import('./views/UpgradePlanner')).UpgradePlanner }));
@@ -292,6 +292,7 @@ export default function App() {
         {showSection('collection') && <Activity mode={route.tab === 'collection' ? 'visible' : 'hidden'}><ScreenBoundary label="Collection"><Collection mobile={mobile} onOpen={showCard} goAdd={() => go('add')} /></ScreenBoundary></Activity>}
         {showSection('prices') && <Activity mode={route.tab === 'prices' ? 'visible' : 'hidden'}><PriceBook mobile={mobile} onOpen={showCard} goAdd={() => go('add')} /></Activity>}
         {(showSection('builder') || (route.tab === 'play' && (matchDraft || (savedMatch && readDeckDraft(scope))))) && <Activity mode={route.tab === 'builder' ? 'visible' : 'hidden'}><DeckBuilder mobile={mobile} onOpen={showCard} initialDeck={route.tab === 'builder' ? route.deck : undefined} onConsumeDeck={consumeDeck}
+          fromVault={route.tab === 'builder' && route.vaultBuild} goAdd={() => go('add')}
           onResume={PlayMode && !mobile && savedMatch ? () => {
             setPlayDraft(undefined);
             window.location.hash = playHref('free', savedMatch.matchId);
@@ -304,7 +305,7 @@ export default function App() {
             setPlayDraft({ scope, draft: structuredClone(draft) });
             window.location.hash = playHref('free');
           } : undefined} /></Activity>}
-        {showSection('meta') && <Activity mode={route.tab === 'meta' ? 'visible' : 'hidden'}><MetaIntel onPlayAgainst={PlayMode && !mobile ? practiceAgainst : undefined} onOpen={showCard} openInBuilder={(id) => go('builder', id)} goAdd={() => go('add')} /></Activity>}
+        {visited.has('meta') && <Activity mode={route.tab === 'meta' ? 'visible' : 'hidden'}><MetaIntel query={route.metaQuery} onPlayAgainst={PlayMode && !mobile ? practiceAgainst : undefined} onOpen={showCard} openInBuilder={(id) => go('builder', id)} /></Activity>}
         {route.tab === 'add' && <AddCards onOpen={showCard} onSignIn={requestSignIn} />}
         {route.tab === 'about' && <HowItWorks openFeedback={() => setFeedbackOpen(true)} />}
         {route.tab === 'upgrade' && <UpgradePlanner onOpen={showCard} />}

@@ -8,7 +8,7 @@ describe('drawer printing variants', () => {
     ['6th-street-recruits', ['Regular'], 2],
     ['secondhand-bombus', ['Regular', 'Nova', 'Judge'], 8],
     ['johnny-silverhand-rocking-renegade', ['Regular', 'Iconic', 'Nova'], 5],
-    ['rebecca-having-a-moment', ['Nova'], 2],
+    ['rebecca-having-a-moment', ['Nova'], 3],
     ['adam-smasher-ender-of-legends', ['Regular', 'Iconic', 'Nova'], 8],
   ])('uses the catalog for %s', (slug, variants, count) => {
     const { printings } = BY_SLUG.get(slug)!;

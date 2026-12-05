@@ -3,7 +3,7 @@ import { afterSetup, giveGig, placeCard, placeEddie, quietRivalFixture, rulesFix
 import { chooseMove, LocalEngine, projectRevealedCardView, SeededRNG } from '../../../vendor/cyberpunk-engine/engine.mjs';
 import type { EngineState } from '../../../vendor/cyberpunk-engine/engine.mjs';
 import starters from '../../curated/starter-decks.json';
-import { CARDS } from '../data';
+import { CARDS, isDeckbuildingCard } from '../data';
 import { deckFromRecommended } from '../decks';
 import { botDecision, botView, createEngineSession, engineCardId, initialEngineState, recordLegendPeeks } from './engineSession';
 import { isReady, matchActions } from './matchActions';
@@ -312,8 +312,8 @@ describe('play engine', () => {
     expect(botDecision(engine, seat, () => .3, skill)).toEqual(botDecision(alternate, seat, () => .3, skill));
   });
 
-  it('maps every currently legal Vault card to a distinct playable engine definition', () => {
-    const cards = CARDS.filter((card) => card.legal === 'legal');
+  it('maps every deckbuilding-ready Vault card to a distinct playable engine definition', () => {
+    const cards = CARDS.filter(isDeckbuildingCard);
     const mapped = cards.map((card) => engineCardId(card.slug));
     expect(new Set(mapped).size).toBe(cards.length);
     expect(() => engineCardId('not-in-the-catalog')).toThrow('No playable engine card');

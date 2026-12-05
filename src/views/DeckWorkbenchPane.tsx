@@ -39,7 +39,7 @@ export function DeckWorkbenchList({ deck, checks, missing, onChooseLegend, onLoa
         <span className="workbench-list-cost">{card?.cost ?? '—'}</span>
         <div className="workbench-list-name">
           {card ? <button type="button" className="link" onClick={() => onOpen(slug)}>{card.display}</button> : <span>{slug}</span>}
-          {ineligible && <small className="danger-text">Not eligible for play</small>}
+          {ineligible && <small className="danger-text">{card?.legal === 'legal' ? 'Missing RAM data' : 'Not eligible for play'}</small>}
           {badRam && <small className="danger-text">Needs {card.color} RAM {card.ram} · {checks.lim[card.color] ?? 0} available</small>}
           {checks.overCopies.includes(slug) && <small className="danger-text">{count} copies across the list · limit {COPY_MAX}</small>}
           {!card && <small className="danger-text">Card data unavailable</small>}
@@ -70,7 +70,7 @@ export function DeckWorkbenchList({ deck, checks, missing, onChooseLegend, onLoa
               <div className="workbench-crew-slot" key={index}>
                 {card && <button type="button" className="workbench-crew-art" aria-label={`Details for ${card.display}`} onClick={() => onOpen(slug)}><CardImg slug={slug} alt="" priority /></button>}
                 <div className="workbench-crew-name"><b>{card?.name ?? slug}</b>{card?.sub && <small>{card.sub}</small>}
-                  {checks.ineligible.includes(slug) ? <small className="danger-text">Not eligible for play</small>
+                  {checks.ineligible.includes(slug) ? <small className="danger-text">{card?.legal === 'legal' ? 'Missing RAM data' : 'Not eligible for play'}</small>
                     : card && <small className="workbench-crew-ram"><Pip color={card.color} bare /> {card.color} RAM {card.ram ?? 0}</small>}
                 </div>
                 <button type="button" className="iconbtn minus" aria-label={`Remove ${card?.display ?? slug} from crew`} onClick={() => onRemoveLegend(index)}>×</button>

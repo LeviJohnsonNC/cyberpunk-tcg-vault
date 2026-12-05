@@ -1,6 +1,26 @@
-export const showdownMeta = {
+import snapshots from './showdown-weeks.json';
+
+export const showdownWeeks = snapshots;
+export const latestShowdown = showdownWeeks[0];
+export const showdownSource = 'https://nikiva-dev.github.io/night-city-meta/';
+
+export type ShowdownWeek = (typeof showdownWeeks)[number];
+export type ShowdownCrew = ShowdownWeek['crews'][number];
+
+const dateFormat = new Intl.DateTimeFormat('en-CA', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+
+export function dateRange(start: string, end: string) {
+  return dateFormat.formatRange(new Date(start), new Date(end));
+}
+
+export const crewKey = (legends: readonly string[]) => [...legends].sort().join('/');
+export const fieldShare = (crew: ShowdownCrew, week: ShowdownWeek) => 100 * crew.entries / week.entries;
+export const topEightRate = (crew: ShowdownCrew) => 100 * crew.topEight / crew.entries;
+
+export const archivedShowdown = {
   window: 'Nov 14–20, 2026',
-  source: 'https://nikiva-dev.github.io/night-city-meta/',
   entries: 681,
   topEight: 302,
   winners: 39,
@@ -13,18 +33,3 @@ export const showdownMeta = {
     { name: 'RRY', colors: 'Red / Red / Yellow', entries: 34, topEight: 16, wins: 3 },
   ],
 };
-
-// Curated crews in the report's field chart, keyed by sorted Legend slugs.
-const crewEntries: Readonly<Partial<Record<string, number>>> = {
-  'alt-cunningham-soulkiller-architect/hanako-arasaka-daughter-of-the-emperor/jackie-welles-pour-one-out-for-me': 113,
-  'adam-smasher-ender-of-legends/river-ward-detective-on-the-hunt/viktor-vektor-sit-down-and-relax': 87,
-  'adam-smasher-ender-of-legends/muamar-reyes-el-capita-n/river-ward-detective-on-the-hunt': 60,
-  'adam-smasher-ender-of-legends/padre-man-of-the-cross/v-streetkid': 48,
-  'adam-smasher-ender-of-legends/saburo-arasaka-stubborn-patriarch/v-streetkid': 45,
-  'jackie-welles-mama-s-favorite/padre-man-of-the-cross/v-streetkid': 16,
-  'adam-smasher-ender-of-legends/dum-dum-maelstrom-triggerman/v-streetkid': 8,
-};
-
-export function showdownCrewEntries(legends: readonly string[]) {
-  return crewEntries[[...legends].sort().join('/')];
-}

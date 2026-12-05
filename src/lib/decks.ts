@@ -1,5 +1,5 @@
 // Pure deck helpers: legality, recommended-deck completion. No React.
-import { BY_SLUG, RECOMMENDED, acquireQuote, fitsRam, ramLimits, type AcquireQuote, type RecommendedDeck } from './data';
+import { BY_SLUG, RECOMMENDED, acquireQuote, fitsRam, isDeckbuildingCard, ramLimits, type AcquireQuote, type RecommendedDeck } from './data';
 import type { Deck } from './store';
 
 export const MAIN_MIN = 40;
@@ -43,11 +43,15 @@ export function validate(d: Pick<Deck, 'legends' | 'cards' | 'sideboard'>) {
   if (misplaced.length) issues.push(`Legends belong in the crew: ${misplaced.map((s) => BY_SLUG.get(s)!.display).join(', ')}`);
   const invalidCount = slugs.filter((s) => [d.cards[s], d.sideboard[s]].some((n) => n !== undefined && (!Number.isSafeInteger(n) || n < 0)));
   if (invalidCount.length) issues.push(`Invalid copy counts: ${invalidCount.map((s) => BY_SLUG.get(s)?.display ?? s).join(', ')}`);
-  const ineligible = [...new Set([...d.legends, ...slugs])].filter((slug) => {
+  const blocked = [...new Set([...d.legends, ...slugs])].flatMap((slug) => {
     const card = BY_SLUG.get(slug);
-    return card && card.legal !== 'legal';
+    return card && !isDeckbuildingCard(card) ? [card] : [];
   });
-  if (ineligible.length) issues.push(`Not eligible for play: ${ineligible.map((slug) => BY_SLUG.get(slug)!.display).join(', ')}`);
+  const prohibited = blocked.filter((card) => card.legal !== 'legal');
+  if (prohibited.length) issues.push(`Not eligible for play: ${prohibited.map((card) => card.display).join(', ')}`);
+  const missingRam = blocked.filter((card) => card.legal === 'legal');
+  if (missingRam.length) issues.push(`Missing RAM data: ${missingRam.map((card) => card.display).join(', ')}`);
+  const ineligible = blocked.map((card) => card.slug);
   const overCopies = slugs.filter((s) => (d.cards[s] ?? 0) + (d.sideboard[s] ?? 0) > COPY_MAX);
   if (overCopies.length) issues.push(`Max ${COPY_MAX} copies: ${overCopies.map((s) => BY_SLUG.get(s)?.name ?? s).join(', ')}`);
   else passes.push('Copy limits OK');
@@ -55,10 +59,10 @@ export function validate(d: Pick<Deck, 'legends' | 'cards' | 'sideboard'>) {
   if (unknown.length) issues.push(`Unknown cards: ${unknown.join(', ')}`);
   const ramBad = slugs.filter((s) => {
     const c = BY_SLUG.get(s);
-    return c && !fitsRam(c, lim);
+    return c?.ram != null && !fitsRam(c, lim);
   });
   if (ramBad.length) issues.push(`Over RAM limit: ${ramBad.map((s) => BY_SLUG.get(s)?.name).join(', ')}`);
-  else passes.push('All cards fit RAM');
+  else if (!missingRam.length) passes.push('All cards fit RAM');
   if (side !== 0 && side !== SIDEBOARD_SIZE) issues.push(`Sideboard must be exactly ${SIDEBOARD_SIZE} for Bo3 (has ${side})`);
   else if (side === SIDEBOARD_SIZE) passes.push(`${SIDEBOARD_SIZE}-card sideboard`);
   return { lim, n, side, issues, passes, overCopies, ramBad, ineligible, legal: issues.length === 0 };

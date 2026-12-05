@@ -19,7 +19,7 @@ test('skip navigation preserves the route and focus remains visible in forced co
   await expect(page.locator('main')).toBeFocused();
   await expect(page).toHaveURL(/#\/prices$/);
   await page.evaluate(() => { location.hash = '/meta'; });
-  await expect(page).toHaveTitle('Meta Intel · Cyberpunk TCG Vault');
+  await expect(page).toHaveTitle('Meta · Cyberpunk TCG Vault');
   await expect(page.locator('main')).toBeFocused();
   await expect(page.locator('main h1:visible')).toBeVisible();
   await page.goBack();
@@ -119,7 +119,8 @@ test('sample vault builds in a worker and opens an inspectable card', async ({ p
   await page.keyboard.press('Escape');
   await expect(first).toBeFocused();
   const worker = page.waitForEvent('worker');
-  await page.evaluate(() => { location.hash = '/meta'; });
+  await page.getByRole('link', { name: 'Decks', exact: true }).or(page.getByRole('button', { name: 'Deck Builder', exact: true })).click();
+  await page.getByRole('link', { name: 'Build from my cards', exact: true }).click();
   expect((await worker).url()).toContain('deck.worker');
   await expect(page.getByRole('button', { name: /^Open draft/ })).toBeVisible({ timeout: 30_000 });
   await page.getByRole('button', { name: /^Open draft/ }).click();

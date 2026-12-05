@@ -10,6 +10,7 @@ import { supabase } from '../lib/supabase';
 import { CardImg, Pip } from './bits';
 import { RefinePanel, refineKey, type RefineResult } from './RefinePanel';
 import { openInBuilder, openPlanner } from '../lib/handoff';
+import '../views/meta-intel.css';
 
 const STYLES: { id: Style; label: string }[] = [
   { id: 'balanced', label: 'Balanced' },
@@ -99,7 +100,7 @@ export function VaultBuilds({ onOpen, goAdd }: { onOpen: (slug: string) => void;
     <section aria-labelledby="vault-builds-title">
       {collectionReady && owned.size > 0 ? (
         <header className="meta-section-head">
-          <h2 id="vault-builds-title">{featured ? 'Ready to play' : 'Build from my cards'}</h2>
+          <h2 id="vault-builds-title">Build from my cards</h2>
           <p>Built from cards you own</p>
           {featured && <span className="meta-build-count" role="status">{builds.length} suggested {builds.length === 1 ? 'build' : 'builds'}</span>}
         </header>
@@ -108,7 +109,7 @@ export function VaultBuilds({ onOpen, goAdd }: { onOpen: (slug: string) => void;
       {!collectionReady ? (
         <div className="panel meta-state" role={collectionError ? 'alert' : 'status'}>
           <h3>{collectionError ? 'Couldn’t load your vault' : 'Loading your vault…'}</h3>
-          <p>You can browse Curated decks and Learn in the meantime.</p>
+          <p>Deck suggestions appear when your collection loads.</p>
           {collectionError && <button className="btn quiet" onClick={retryCollection}>Try again</button>}
         </div>
       ) : !owned.size ? (

@@ -219,6 +219,11 @@ export function shortSet(s: string): string {
     .replace(/ — /g, ' · ');
 }
 
+/** A legal catalog entry needs a published RAM value before Vault can validate it. */
+export function isDeckbuildingCard(card: Card): boolean {
+  return card.legal === 'legal' && card.ram != null;
+}
+
 export function ramLimits(legendSlugs: string[]): Record<string, number> {
   const lim: Record<string, number> = {};
   for (const s of legendSlugs) {
@@ -229,8 +234,7 @@ export function ramLimits(legendSlugs: string[]): Record<string, number> {
 }
 
 export function fitsRam(card: Card, lim: Record<string, number>): boolean {
-  if (card.type === 'Legend') return true;
-  return (card.ram ?? 0) <= (lim[card.color] ?? 0);
+  return card.ram != null && (card.type === 'Legend' || card.ram <= (lim[card.color] ?? 0));
 }
 
 /** Render rules text tokens like {Quick} as styled keyword spans (returns HTML-safe segments). */
