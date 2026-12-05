@@ -4,8 +4,8 @@ import { deckFromRecommended } from '../decks';
 import { curatedOpponents, IMPORT_LIMIT, opponentIssues, readOpponentText } from './opponents';
 import { prepareMatchDeck } from './matchDeck';
 import { CARDS, RECOMMENDED } from '../data';
-import { engineCardId } from './engineSession';
-import { isEngineSupported } from './engineCards';
+import { createCardCatalog } from '../../../vendor/cyberpunk-engine/engine.mjs';
+import { engineSlug, isEngineSupported } from './engineCards';
 
 describe('opponent lists', () => {
   it('offers every curated list as an independent, legal playable snapshot', () => {
@@ -18,9 +18,9 @@ describe('opponent lists', () => {
     expect(curatedOpponents[0].deck.legends).toHaveLength(3);
   });
   it('keeps the lightweight engine manifest consistent with the real engine', () => {
-    for (const card of CARDS.filter(card => card.legal === 'legal')) {
-      expect(isEngineSupported(card.slug)).toBe(true);
-      expect(engineCardId(card.slug)).toBeTruthy();
+    const catalog = createCardCatalog();
+    for (const { slug } of CARDS) {
+      expect(isEngineSupported(slug), slug).toBe(catalog.get(engineSlug(slug))?.legality === 'legal');
     }
     expect(isEngineSupported('future-card')).toBe(false);
   });

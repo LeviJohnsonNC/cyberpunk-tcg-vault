@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BY_SLUG } from './data';
 import { addDeckCard, formatDeckText, formatMeleeDeck, newDeck, readDeckText } from './deckDraft';
 import { deckFromRecommended, validate } from './decks';
@@ -20,6 +20,26 @@ describe('deck workbench edits', () => {
       const imported = readDeckText(formatDeckText(result.deck));
       expect(imported.unknown).toEqual([]);
       expect(imported.deck).toMatchObject({ name: deck.name, legends: result.deck.legends, cards: deck.cards, sideboard: deck.sideboard });
+    }
+  });
+
+  it('keeps cards with missing RAM in imported drafts and reports the missing data', () => {
+    const deck = deckFromRecommended('lowball-netrun')!;
+    const slug = deck.legends[0];
+    const card = { ...BY_SLUG.get(slug)!, ram: null };
+    const text = formatDeckText(deck);
+    const lookup = BY_SLUG.get.bind(BY_SLUG);
+    const mockLookup = vi.spyOn(BY_SLUG, 'get').mockImplementation((key) => key === slug ? card : lookup(key));
+    try {
+      expect(addDeckCard(newDeck(), card, 'cards')).toEqual({ error: `${card.display} is missing RAM data` });
+      const imported = readDeckText(text);
+      expect(imported.unknown).toEqual([]);
+      expect(imported.deck.legends).toContain(slug);
+      expect(validate(imported.deck)).toMatchObject({
+        legal: false, ineligible: [slug], issues: expect.arrayContaining([`Missing RAM data: ${card.display}`]),
+      });
+    } finally {
+      mockLookup.mockRestore();
     }
   });
 
